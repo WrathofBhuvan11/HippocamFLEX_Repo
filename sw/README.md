@@ -1,0 +1,5 @@
+# HippocamFLEX board software (ZCU102, PetaLinux)
+
+`hippocampex_7seg_test_final.c` runs on the ZCU102 ARM cores and drives the HippocamFLEX IP through `/dev/mem`: AXI DMA at `0xA0000000`, AXI GPIO at `0xA0010000` (bit 0 is the core reset), and CMA buffers at `0x6BA00000` (TX) and `0x6BA01000` (RX). It trains 5 contexts and 7 digit events, then runs 8 recall cases with 36 checks. `board_sysinfo.sh` dumps the boot and CMA settings, and `reset_dma.sh` installs a DMA reset helper and reboots the board.
+
+Build on the host with `aarch64-linux-gnu-gcc -O1 -Wall -static -o hippocampex_7seg_test hippocampex_7seg_test_final.c`, copy it to the board, and run `sudo ./hippocampex_7seg_test` once `/sys/class/fpga_manager/fpga0/state` reads `operating`. If the kernel DMA driver is bound, unbind it first with `echo a0000000.dma > /sys/bus/platform/drivers/xilinx_dma/unbind`. If `dmesg | grep cma` shows a different base, change `TX_PHYS`/`RX_PHYS` and rebuild. The SD card build and board connection are in `../docs/petalinux_build_guide.pdf` and `../docs/zcu102_board_connection.pdf`.
