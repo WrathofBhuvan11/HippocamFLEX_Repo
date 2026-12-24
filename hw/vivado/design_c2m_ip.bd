@@ -3,7 +3,7 @@
     "design_info": {
       "boundary_crc": "0x0",
       "device": "xczu9eg-ffvb1156-2-e",
-      "gen_directory": "../../../../c2m.gen/sources_1/bd/design_c2m_ip",
+      "gen_directory": "../../../../design_c2m_ip.gen/sources_1/bd/design_c2m_ip",
       "name": "design_c2m_ip",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
       "synth_flow_mode": "Hierarchical",
@@ -352,10 +352,10 @@
             "value": "IOPLL"
           },
           "PSU__CRL_APB__PL0_REF_CTRL__ACT_FREQMHZ": {
-            "value": "99.990005"
+            "value": "124.987511"
           },
           "PSU__CRL_APB__PL0_REF_CTRL__FREQMHZ": {
-            "value": "100"
+            "value": "125"
           },
           "PSU__CRL_APB__PL0_REF_CTRL__SRCSEL": {
             "value": "IOPLL"
@@ -1054,7 +1054,7 @@
             },
             "parameters": {
               "master_id": {
-                "value": "2"
+                "value": "3"
               }
             }
           },
@@ -1198,7 +1198,7 @@
             },
             "parameters": {
               "master_id": {
-                "value": "1"
+                "value": "2"
               }
             }
           },
@@ -1213,7 +1213,7 @@
             },
             "parameters": {
               "master_id": {
-                "value": "3"
+                "value": "1"
               }
             }
           }
@@ -1524,10 +1524,10 @@
         "ports": [
           "proc_sys_reset_0/peripheral_aresetn",
           "axi_dma_0/axi_resetn",
-          "hippocampex_axis_wr_0/axi_aresetn",
           "axi_gpio_0/s_axi_aresetn",
           "smartconnect_0/aresetn",
-          "smartconnect_1/aresetn"
+          "smartconnect_1/aresetn",
+          "hippocampex_axis_wr_0/axi_aresetn"
         ]
       },
       "xlconcat_0_dout": {
@@ -1545,10 +1545,10 @@
           "axi_dma_0/s_axi_lite_aclk",
           "axi_dma_0/m_axi_mm2s_aclk",
           "axi_dma_0/m_axi_s2mm_aclk",
-          "hippocampex_axis_wr_0/axi_aclk",
           "axi_gpio_0/s_axi_aclk",
           "smartconnect_0/aclk",
-          "smartconnect_1/aclk"
+          "smartconnect_1/aclk",
+          "hippocampex_axis_wr_0/axi_aclk"
         ]
       },
       "zynq_ultra_ps_e_0_pl_resetn0": {

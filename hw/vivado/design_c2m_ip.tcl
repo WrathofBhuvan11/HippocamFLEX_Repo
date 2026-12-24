@@ -3,7 +3,7 @@
 # packaged IP (ip_repo) in its IP catalog, then: source design_c2m_ip.tcl
 
 set bd_name    design_c2m_ip
-set pl_clk_mhz 100
+set pl_clk_mhz 125
 set board      xilinx.com:zcu102:part0:3.4
 set ip_vlnv    xilinx.com:user:hippocampex_axis_wrapper:1.0
 set ip_rev     2

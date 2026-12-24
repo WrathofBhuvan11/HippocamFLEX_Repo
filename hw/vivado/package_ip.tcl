@@ -37,8 +37,8 @@ close $f
 # clock for the IP's own out-of-context synthesis; ignored once it sits in the block design
 set f [open [file join $ip_dir src ${top}_ooc.xdc] w]
 fconfigure $f -translation lf
-puts $f {## Out-of-context synthesis only, 100 MHz
-create_clock -name axi_aclk -period 10.000 [get_ports axi_aclk]}
+puts $f {## Out-of-context synthesis only, 125 MHz
+create_clock -name axi_aclk -period 8.000 [get_ports axi_aclk]}
 close $f
 
 
