@@ -1,8 +1,25 @@
-# Creates the block design design_c2m_ip in the open project.
-# Needs the ZCU102 board part and the HippocamFLEX IP in the project's IP catalog.
+# Creates and validates the block design design_c2m_ip for the ZCU102.
+# build.tcl runs this. To run it by hand, open a ZCU102 project that has the
+# packaged IP (ip_repo) in its IP catalog, then: source design_c2m_ip.tcl
 
-set pl_clk_mhz 100
 set bd_name    design_c2m_ip
+set pl_clk_mhz 100
+set board      xilinx.com:zcu102:part0:3.4
+set ip_vlnv    xilinx.com:user:hippocampex_axis_wrapper:1.0
+set ip_rev     2
+
+
+# ---- Checks ----
+
+if {[get_property BOARD_PART [current_project]] ne $board} {
+    error "The project board must be $board"
+}
+
+# an old revision in the catalog would bring back the old RTL
+set ip_def [get_ipdefs -quiet $ip_vlnv]
+if {$ip_def eq "" || [get_property CORE_REVISION $ip_def] < $ip_rev} {
+    error "$ip_vlnv revision $ip_rev not found, run package_ip.tcl and add ip_repo to the project"
+}
 
 create_bd_design $bd_name
 
@@ -60,7 +77,7 @@ set_property -dict {
 } [get_bd_cells axi_dma_0]
 
 # HippocamFLEX
-create_bd_cell -type ip -vlnv xilinx.com:user:hippocampex_axis_wrapper:1.0 hippocampex_axis_wr_0
+create_bd_cell -type ip -vlnv $ip_vlnv hippocampex_axis_wr_0
 
 # one output bit for the core's soft reset, released (1) at power-up
 create_bd_cell -type ip -vlnv xilinx.com:ip:axi_gpio:2.0 axi_gpio_0
